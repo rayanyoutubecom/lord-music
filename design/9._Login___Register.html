@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en" dir="ltr" id="auth-root"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LORD MUSIC — Sign In &amp; Create Account</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a155d6b928360854===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5092F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#BF0024',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#410006',
+        'on-primary-container': '#FFDAD8',
+        'surface': '#0B0B0B',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#191919',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#222222',
+        'on-surface-container-high': '#FFFFFF',
+        'on-surface-variant': '#A1A1A1',
+        'outline': '#313030',
+        'outline-variant': '#1C1B1B',
+        'success': '#22C55E',
+        'on-success': '#0B0B0B',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0B',
+        'error': '#FF5449',
+        'on-error': '#0B0B0B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'persian': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'persian-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'persian-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'persian-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-reveal': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-reveal': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col items-center justify-center px-gutter-md py-section">
+    <!-- Top Language Switcher -->
+    <div class="w-full max-w-md flex items-center justify-between mb-gutter-lg">
+      <a href="../home/Home.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Back to Home</a>
+      <div class="inline-flex items-center bg-surface-container border border-outline rounded-full p-1">
+        <button type="button" onclick="setAuthLang(&#39;en&#39;)" class="px-3 py-1 rounded-full font-label text-label-sm bg-primary text-on-primary">EN</button>
+        <button type="button" onclick="setAuthLang(&#39;fa&#39;)" class="px-3 py-1 rounded-full font-persian text-label-sm text-on-surface-variant">فا</button>
+      </div>
+    </div>
+
+    <main class="w-full max-w-md bg-surface-container border border-outline rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Brand Logo -->
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBi9pF5GG1Jqiq0d-TxWp4b4Iqboqq33dxjN8QWW0rfDfIHwevhBKP7U2heZoxcpYsqsqfCzswG-4WCigijRZGEEAIuXVfSotcktcPHaEYJ3IIuJZcm2pW7LUK_efYm1pLbgCbM3cjP_42u_j_nFqcP2JHPXjD217U7op3aVkCfoMVu6apBNNjx-aVIneUPsAmPWbn3iFMFZBCg7dno_WdKzvN2UyiMrOwL1AXHbBcst2cywX_pe40MjQAJ" alt="LORD MUSIC Logo" class="w-9 h-9 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="fd5538bb0ead2ae2===../../uploads/glossy-red-audio-wave-emblem-2242b2.png">
+        <span class="font-display text-title-lg tracking-widest text-on-surface">LORD MUSIC</span>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="grid grid-cols-2 bg-surface rounded-full p-1 border border-outline">
+        <button type="button" id="tab-login" onclick="showTab(&#39;login&#39;)" class="py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Sign In</button>
+        <button type="button" id="tab-register" onclick="showTab(&#39;register&#39;)" class="py-2 rounded-full text-on-surface-variant font-label text-label-md">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="form-login" class="flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-md text-on-surface text-center">Welcome Back</h1>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Email or Username</span>
+          <input type="text" required placeholder="kian@lordmusic.demo" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-3 text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Password</span>
+          <input type="password" required placeholder="••••••••" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-3 text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-gutter-xs">
+            <input type="checkbox" class="rounded-sm bg-surface border-outline text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-variant">Remember Me</span>
+          </label>
+          <a href="#forgot" class="font-label text-label-sm text-on-primary-container hover:underline">Forgot Password?</a>
+        </div>
+        <a href="../user-panel/UserPanel.html" class="w-full text-center bg-primary hover:bg-primary-hover text-on-primary py-3 rounded-full font-label text-label-lg mt-gutter-xs">
+          Sign In
+        </a>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="form-register" hidden class="flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-md text-on-surface text-center">Create Your Account</h1>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Full Name</span>
+          <input type="text" required placeholder="Kian Mehr" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-3 text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Username</span>
+          <input type="text" required placeholder="kian_music" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-3 text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Email</span>
+          <input type="email" required placeholder="kian@lordmusic.demo" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-3 text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Password</span>
+          <input type="password" required placeholder="••••••••" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-3 text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Confirm Password</span>
+          <input type="password" required placeholder="••••••••" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-3 text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <a href="../user-panel/UserPanel.html" class="w-full text-center bg-primary hover:bg-primary-hover text-on-primary py-3 rounded-full font-label text-label-lg mt-gutter-xs">
+          Create Account
+        </a>
+      </form>
+
+      <div class="border-t border-outline pt-gutter-md text-center">
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-sm text-on-surface-variant hover:text-primary">Super Admin Portal (/admin)</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showTab(tab) {
+      const login = document.getElementById('form-login');
+      const reg = document.getElementById('form-register');
+      const tLogin = document.getElementById('tab-login');
+      const tReg = document.getElementById('tab-register');
+      if (tab === 'login') {
+        login.hidden = false; reg.hidden = true;
+        tLogin.className = 'py-2 rounded-full bg-primary text-on-primary font-label text-label-md';
+        tReg.className = 'py-2 rounded-full text-on-surface-variant font-label text-label-md';
+      } else {
+        login.hidden = true; reg.hidden = false;
+        tReg.className = 'py-2 rounded-full bg-primary text-on-primary font-label text-label-md';
+        tLogin.className = 'py-2 rounded-full text-on-surface-variant font-label text-label-md';
+      }
+    }
+    function setAuthLang(lang) {
+      document.getElementById('auth-root').setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+    }
+  </script>
+
+
+</body></html>

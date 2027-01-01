@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #E5092F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #BF0024;
+  --color-on-primary-hover: #FFFFFF;
+  --color-primary-container: #410006;
+  --color-on-primary-container: #FFDAD8;
+  --color-surface: #0B0B0B;
+  --color-on-surface: #FFFFFF;
+  --color-surface-container: #191919;
+  --color-on-surface-container: #FFFFFF;
+  --color-surface-container-high: #222222;
+  --color-on-surface-container-high: #FFFFFF;
+  --color-on-surface-variant: #A1A1A1;
+  --color-outline: #313030;
+  --color-outline-variant: #1C1B1B;
+  --color-success: #22C55E;
+  --color-on-success: #0B0B0B;
+  --color-warning: #F59E0B;
+  --color-on-warning: #0B0B0B;
+  --color-error: #FF5449;
+  --color-on-error: #0B0B0B;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 24px;
+
+  /* Font families */
+  --font-display: "Inter", "Vazirmatn", sans-serif;
+  --font-headline: "Inter", "Vazirmatn", sans-serif;
+  --font-title: "Inter", "Vazirmatn", sans-serif;
+  --font-body: "Inter", "Vazirmatn", sans-serif;
+  --font-label: "Inter", "Vazirmatn", sans-serif;
+  --font-persian: "Vazirmatn", "Inter", sans-serif;
+
+  /* Font sizes */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-persian-lg: 20px;
+  --text-persian-lg--line-height: 30px;
+  --text-persian-lg--letter-spacing: 0px;
+  --text-persian-lg--font-weight: 700;
+
+  --text-persian-md: 14px;
+  --text-persian-md--line-height: 22px;
+  --text-persian-md--letter-spacing: 0px;
+  --text-persian-md--font-weight: 500;
+
+  --text-persian-sm: 12px;
+  --text-persian-sm--line-height: 18px;
+  --text-persian-sm--letter-spacing: 0px;
+  --text-persian-sm--font-weight: 400;
+
+  /* Transition durations */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-card-reveal: 200ms;
+  --transition-duration-surface-enter: 250ms;
+
+  /* Transition timing functions */
+  --ease-state-change: ease-out;
+  --ease-card-reveal: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html[dir="rtl"] body {
+    font-family: "Vazirmatn", "Inter", sans-serif;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    letter-spacing: normal;
+    text-transform: none;
+    word-wrap: normal;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .icon-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0B0B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #313030;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #484646;
+  }
+
+  /* Range input styling for audio seek and volume */
+  input[type="range"].lm-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #222222;
+    height: 4px;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+  input[type="range"].lm-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: #E5092F;
+    cursor: pointer;
+    transition: transform 150ms ease-out;
+  }
+  input[type="range"].lm-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.2);
+  }
+}

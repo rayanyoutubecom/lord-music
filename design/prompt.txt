@@ -1,0 +1,528 @@
+LORD MUSIC — MASTER DEVELOPMENT PROMPT
+Build the LORD MUSIC application using ALL attached Google Stitch screens as the exact approved UI.
+The attached HTML files are the structural source of truth, and the attached images are the visual source of truth.
+Do NOT redesign, reinterpret, modernize, simplify, or replace the approved design.
+Reproduce all screens as faithfully as possible, preserving:
+
+
+Layout and section order
+
+Spacing, colors, and gradients
+
+Typography and font sizes
+
+Music artwork, artist images, and image crops
+
+Hero composition
+
+Header, Sidebar, Footer, and Admin UI
+
+Music cards, album cards, artist cards, and playlist cards
+
+Buttons, icons, and interactive elements
+
+Glass effects, shadows, and border radius
+
+Persian RTL and English LTR alignment
+
+Music player design and positioning
+If your own design judgment conflicts with an attached Stitch screen, always follow the Stitch screen.
+=== PROJECT IDENTITY ===
+Brand Name: LORD MUSIC
+Project Type: Online Music Streaming, Discovery, Archive, and Download Platform.
+Visual Inspiration: Spotify as the primary reference and SoundCloud as a secondary reference. Do not copy their logos, copyrighted assets, or exact brand identity.
+Color Palette:
+
+
+Primary Background: #0B0B0B
+
+Primary Text: #FFFFFF
+
+Accent Color: #E5092F
+
+Card Background: #191919
+
+Secondary Background: #222222
+
+Muted Text: #A1A1A1
+Typography:
+
+
+Persian: Vazirmatn
+
+English: Inter
+
+Do not introduce unrelated fonts.
+Languages:
+
+
+Persian (RTL)
+
+English (LTR)
+On the first visit, users must select their preferred language before entering the website.
+Language selection must include:
+
+
+English — official United Kingdom flag (Union Jack).
+
+فارسی — historically inspired Derafsh Kaviani flag.
+After language selection, the entire interface must follow the selected language and correct text direction.
+Brand Logo: LORD MUSIC. Preserve the approved logo and its visual proportions from the attached designs.
+=== STACK ===
+React + TypeScript + Vite + Tailwind CSS.
+React Router for navigation.
+Configure the document language and direction dynamically:
+
+
+Persian: <html lang="fa" dir="rtl">
+
+English: <html lang="en" dir="ltr">
+Configure Tailwind for RTL and LTR support.
+Use logical CSS properties such as ms-, me-, ps-, and pe- rather than fixed left/right positioning wherever possible.
+Load Vazirmatn for Persian and Inter for English.
+Ensure typography, spacing, navigation, icons, and component alignment work correctly in both directions.
+=== STEP 1 — PLAN FIRST, DO NOT WRITE CODE YET ===
+Before generating any code, output:
+a) A table mapping each attached HTML file to its route path and screen name.
+b) A list of shared components you will extract, including:
+
+
+Header
+
+Footer
+
+Sidebar
+
+LanguageSelector
+
+MusicPlayer
+
+MiniPlayer
+
+ExpandedPlayer
+
+TrackCard
+
+AlbumCard
+
+ArtistCard
+
+PlaylistCard
+
+SearchBar
+
+NavigationMenu
+
+Button
+
+Modal
+
+AdminLayout
+
+AdminSidebar
+
+AdminHeader
+
+DataTable
+
+FormComponents
+Specify which screens use each component.
+c) The complete content model schema described in Step 3.
+d) The proposed route structure for the public website and admin panel.
+e) A short explanation of how public website content and admin edits will stay synchronized.
+Stop and show me this plan.
+Wait for my approval before writing code.
+=== STEP 2 — STRUCTURE ===
+Extract every repeated element into a single shared component.
+The header, footer, navigation, and music player must exist exactly once in the codebase and be reused wherever required.
+Public website and admin section must live under separate route trees and separate layouts.
+No duplicated markup across pages.
+Implement exactly 16 screens in total, using the attached Google Stitch screens as the definitive screen list.
+Do not interpret shared components, tabs, modals, or responsive layouts as additional pages.
+Do not add, remove, merge, or split any of the 16 approved screens.
+=== STEP 3 — CONTENT MODEL (CRITICAL) ===
+All editable content must be extracted out of the markup into a typed content model in src/content/.
+This includes:
+
+
+Persian and English headings
+
+Website titles and descriptions
+
+Navigation labels
+
+Artist names and biographies
+
+Album names and descriptions
+
+Track names and metadata
+
+Music categories and genres
+
+Playlist names and descriptions
+
+Music artwork URLs
+
+Artist image URLs
+
+Album cover URLs
+
+Hero content and background images
+
+Featured sections
+
+Trending content
+
+New releases
+
+Recommended playlists
+
+SEO titles and descriptions
+
+Any text visible in the Stitch screens
+Seed the content model with the EXACT text and image URLs from the attached HTML.
+Copy all Persian strings verbatim, character for character.
+Do not translate, rewrite, shorten, or invent any approved copy.
+Do not replace approved images with unrelated images.
+Public pages must render from this content model, never from hardcoded content strings.
+Keep all Stitch image URLs in one file:
+src/content/assets.ts
+This allows all image assets to be replaced with self-hosted assets later from one location.
+Suggested content structure:
+src/content/
+
+
+site.ts
+
+navigation.ts
+
+home.ts
+
+tracks.ts
+
+albums.ts
+
+artists.ts
+
+playlists.ts
+
+categories.ts
+
+users.ts
+
+admin.ts
+
+assets.ts
+
+translations.ts
+Define clear TypeScript interfaces for:
+
+
+Track
+
+Album
+
+Artist
+
+Playlist
+
+Category
+
+User
+
+WebsiteSection
+
+HeroContent
+
+SiteSettings
+
+SEOSettings
+A track should support metadata such as:
+
+
+ID
+
+Persian title
+
+English title
+
+Artist
+
+Album
+
+Genre
+
+Description
+
+Cover artwork
+
+Audio file reference
+
+Duration
+
+Release date
+
+Language
+
+Play count
+
+Download permission
+
+Publication status
+
+Featured status
+Use sample/demo data only where necessary to reproduce the approved UI. Clearly identify demo data in the code and do not present invented information as verified real-world information.
+=== STEP 4 — DATA LAYER ===
+Define a single interface, for example:
+src/data/ContentRepository.ts
+The interface must provide methods such as:
+
+
+getPage(slug)
+
+updatePage(slug, data)
+
+listTracks()
+
+getTrack(id)
+
+createTrack(data)
+
+updateTrack(id, data)
+
+deleteTrack(id)
+
+listAlbums()
+
+createAlbum(data)
+
+updateAlbum(id, data)
+
+deleteAlbum(id)
+
+listArtists()
+
+updateArtist(id, data)
+
+listPlaylists()
+
+updatePlaylist(id, data)
+
+listCategories()
+
+updateCategory(id, data)
+
+listUsers()
+
+updateSiteSettings(data)
+Provide ONE implementation for now:
+An in-memory store seeded from src/content/, persisted to localStorage so admin edits survive a page reload.
+Every public component and every admin form must read and write ONLY through this interface.
+The public website must automatically reflect changes made through the admin panel.
+For example:
+
+
+Editing a track title in admin updates the corresponding public track.
+
+Changing an album cover updates its public album card.
+
+Publishing a new track makes it available in the appropriate public sections.
+
+Changing homepage featured content updates the homepage.
+
+Updating artist information updates the artist profile.
+
+Changing category information updates the relevant navigation and discovery sections.
+Design the repository so a future Supabase implementation can replace the current implementation without changing UI components.
+Do NOT add Supabase, a real database, authentication logic, payment gateway, backend APIs, or server-side functionality in this build.
+=== STEP 5 — ADMIN SECTION ===
+Implement all admin screens exactly as designed in the attached Stitch HTML.
+The admin panel belongs to LORD MUSIC and must use the same approved design system.
+There must be only ONE administrator: the main Super Admin.
+Do not introduce additional administrator roles or permission levels.
+Admin forms must be fully connected to the ContentRepository.
+Editing content in admin and returning to the public website must show the updated content.
+The admin panel must support UI-level management of:
+
+
+Dashboard and statistics
+
+Tracks
+
+Albums
+
+Artists
+
+Categories and genres
+
+Playlists
+
+Users
+
+Homepage and website content
+
+General settings and SEO
+Admin functionality must include the appropriate UI actions:
+
+
+Add
+
+Edit
+
+Delete
+
+Search
+
+Filter
+
+Sort
+
+Publish
+
+Unpublish
+
+Feature
+
+Preview
+
+Save Draft
+
+Save Changes
+Music upload areas, artwork upload areas, progress indicators, and file previews should be implemented as UI interactions where represented in the approved designs.
+Do not claim that real audio uploading, real streaming, or real file storage works.
+Admin routes are unprotected for now.
+Put a single clearly marked TODO comment where the future authentication guard will go.
+Do not build a login system or real authentication.
+=== STEP 6 — MUSIC PLAYER ===
+Implement the music player according to the attached Stitch designs.
+Extract the player into reusable components.
+Support the UI for:
+
+
+Play
+
+Pause
+
+Previous Track
+
+Next Track
+
+Volume Control
+
+Progress Bar
+
+Shuffle
+
+Repeat
+
+Favorite
+
+Queue
+
+Track Artwork
+
+Track Title
+
+Artist Name
+
+Mini Player
+
+Expanded Player
+The player should remain visually consistent across the public website.
+Use a persistent bottom player where represented in the approved screens.
+Make the expanded player accessible through the appropriate player interaction.
+For this build, implement only the frontend player experience using demo audio behavior or local sample assets where available.
+Do not claim to provide real streaming infrastructure.
+Do not use copyrighted audio files without permission.
+=== STEP 7 — RESPONSIVE ===
+The Stitch screens may be designed at a single fixed width.
+Make every screen responsive at Tailwind's sm, md, and lg breakpoints.
+Requirements:
+
+
+Desktop: Preserve the approved design exactly at lg and above.
+
+Tablet: Adjust grids, spacing, and navigation appropriately.
+
+Mobile: Stack content, simplify navigation, and use a mobile menu or sidebar drawer.
+
+Music cards and album grids must adapt to screen width.
+
+Tables must transform into readable card/list layouts on smaller screens.
+
+The music player must remain usable on mobile.
+
+Typography and padding should scale down without damaging the approved visual hierarchy.
+
+Maintain correct RTL and LTR behavior at every breakpoint.
+Do not redesign the desktop layout.
+=== HARD CONSTRAINTS ===
+
+
+Keep the brand name exactly as: LORD MUSIC.
+
+Use the approved black, white, and red color palette:
+
+
+#0B0B0B
+
+#FFFFFF
+
+#E5092F
+
+#191919
+
+#222222
+
+#A1A1A1
+
+Preserve the approved Spotify-inspired visual direction with SoundCloud as secondary inspiration.
+
+Support both Persian RTL and English LTR.
+
+Use Persian-Indic numerals (۰۱۲۳۴۵۶۷۸۹) wherever the approved Persian screens use them.
+
+Implement exactly 16 attached screens and connect their existing navigation.
+
+Do NOT add any new screens, sections, or routes beyond the 16 approved screens.
+
+Do NOT remove or simplify any approved screen or section.
+
+Do NOT merge multiple approved screens into one screen.
+
+Do NOT substitute unrelated music artwork, album covers, artist images, or other visual assets.
+
+Do NOT generate a new visual identity or replace the approved LORD MUSIC logo.
+
+Do NOT add Supabase, a real database, authentication, payment gateway, backend APIs, or server-side functionality.
+
+Do not claim that real music streaming, audio uploads, or downloads are operational.
+
+Download UI must respect the download permission of each track. Do not imply that every track is downloadable.
+
+Keep all editable content centralized in the content model and all data operations inside ContentRepository.
+
+Do not hardcode public page content directly into components.
+
+Keep all existing navigation links functional.
+
+Preserve the distinction between public website pages and admin pages.
+
+Do not introduce extra admin accounts or roles.
+
+If anything in the attached screens is ambiguous, follow the approved design and existing project structure rather than inventing a new feature or visual element.
+
+Do not stop halfway through implementation. Complete all 16 approved screens and their navigation.
+=== FINAL EXECUTION INSTRUCTION ===
+FIRST: PLAN ONLY.
+Read and inspect all attached Stitch HTML files and images.
+Identify the exact 16 approved screens from the attachments.
+Create the route mapping, shared component plan, content model schema, and data architecture.
+Show me the complete plan and wait for my approval.
+AFTER APPROVAL:
+Implement the complete LORD MUSIC application using the approved screens as the exact UI reference.
+Do not ask unnecessary questions during implementation.
+Do not redesign the project.
+Do not skip any attached screen.
+Do not add extra screens.
+Do not finish the project until all 16 approved screens, navigation, responsive layouts, shared components, and admin-to-public content connections have been implemented. You can hotlink images from the html

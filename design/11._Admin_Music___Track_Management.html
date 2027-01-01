@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LORD MUSIC Admin — Music Library Management (/admin)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a155d6b928360854===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5092F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#BF0024',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#410006',
+        'on-primary-container': '#FFDAD8',
+        'surface': '#0B0B0B',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#191919',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#222222',
+        'on-surface-container-high': '#FFFFFF',
+        'on-surface-variant': '#A1A1A1',
+        'outline': '#313030',
+        'outline-variant': '#1C1B1B',
+        'success': '#22C55E',
+        'on-success': '#0B0B0B',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0B',
+        'error': '#FF5449',
+        'on-error': '#0B0B0B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'persian': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'persian-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'persian-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'persian-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-reveal': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-reveal': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="mobile-backdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 bg-surface/80 backdrop-blur-md z-40 lg:hidden hidden"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- ADMIN SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed lg:static inset-y-0 start-0 z-50 w-64 shrink-0 bg-surface-container border-e border-outline p-gutter-md flex flex-col gap-gutter-md min-h-screen transition-transform duration-state-change -translate-x-full lg:translate-x-0 rtl:translate-x-full rtl:lg:translate-x-0">
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBi9pF5GG1Jqiq0d-TxWp4b4Iqboqq33dxjN8QWW0rfDfIHwevhBKP7U2heZoxcpYsqsqfCzswG-4WCigijRZGEEAIuXVfSotcktcPHaEYJ3IIuJZcm2pW7LUK_efYm1pLbgCbM3cjP_42u_j_nFqcP2JHPXjD217U7op3aVkCfoMVu6apBNNjx-aVIneUPsAmPWbn3iFMFZBCg7dno_WdKzvN2UyiMrOwL1AXHbBcst2cywX_pe40MjQAJ" alt="LORD MUSIC Logo" class="w-9 h-9 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="fd5538bb0ead2ae2===../../uploads/glossy-red-audio-wave-emblem-2242b2.png">
+          <div class="sidebar-label min-w-0">
+            <p class="font-display text-title-md text-on-surface">LORD MUSIC</p>
+            <p class="font-label text-label-sm text-on-primary-container">SUPER ADMIN • /admin</p>
+          </div>
+        </a>
+        <button type="button" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline shrink-0">
+          <span class="material-symbols-outlined text-title-md">dock_to_right</span>
+        </button>
+        <button type="button" onclick="toggleMobileDrawer(false)" aria-label="Close menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="flex flex-col gap-gutter-xs flex-1 overflow-y-auto">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">dashboard</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a href="../admin-music-management/AdminMusicManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT bg-surface-container-high text-on-surface border-s-4 border-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md text-primary">music_note</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_music">Music Management</span>
+        </a>
+        <a href="../admin-music-management/AdminMusicManagement.html#add-track" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">add_circle</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_add_track">Add New Track</span>
+        </a>
+        <a href="../admin-albums/AdminAlbums.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">album</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_albums">Albums</span>
+        </a>
+        <a href="../admin-artists-categories/AdminArtistsCategories.html#artists" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">mic_external_on</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_artists">Artists</span>
+        </a>
+        <a href="../admin-albums/AdminAlbums.html#playlists" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">queue_music</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_playlists">Playlists</span>
+        </a>
+        <a href="../admin-artists-categories/AdminArtistsCategories.html#categories" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">category</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_categories">Categories</span>
+        </a>
+        <a href="../admin-users/AdminUsers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">group</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_users">Users</span>
+        </a>
+        <a href="../admin-homepage/AdminHomepage.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">view_quilt</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_homepage">Homepage Management</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#analytics" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">monitoring</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_analytics">Analytics</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#general" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">settings</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_settings">Settings</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#seo" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md">travel_explore</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_seo">SEO</span>
+        </a>
+      </nav>
+
+      <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-md">open_in_new</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_view_site">View Website</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-DEFAULT text-error hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-md">logout</span>
+          <span class="sidebar-label font-label text-label-md" data-i18n="nav_logout">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-outline px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileDrawer(true)" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="page_title">Music Library Management</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-i18n="page_subtitle">Search, filter, preview, feature, and bulk-manage all tracks.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-music-management/AdminMusicManagement.html#add-track" class="inline-flex items-center gap-gutter-xs bg-primary hover:bg-primary-hover text-on-primary px-gutter-md py-2 rounded-full font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">add</span>
+            <span>Add New Track</span>
+          </a>
+          <div class="inline-flex items-center bg-surface-container border border-outline rounded-full p-1">
+            <button type="button" id="btn-lang-en" onclick="setAdminLang(&#39;en&#39;)" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">EN</button>
+            <button type="button" id="btn-lang-fa" onclick="setAdminLang(&#39;fa&#39;)" class="px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-persian text-persian-sm">فارسی</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- SEARCH & FILTER -->
+        <section aria-label="Search and Filter" class="bg-surface-container border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+            <div class="md:col-span-2 relative">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute start-3 top-3">search</span>
+              <input type="text" placeholder="Search Tracks by title, artist, or ISRC..." class="w-full bg-surface border border-outline rounded-DEFAULT ps-10 pe-3 py-2.5 font-body text-body-md text-on-surface">
+            </div>
+            <select aria-label="Artist Filter" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2.5 font-body text-body-md text-on-surface">
+              <option>All Artists</option><option>Aria Darvish</option><option>Ostad Bahrami</option><option>Tara Kiani</option><option>Kaveh Rostam</option>
+            </select>
+            <select aria-label="Album Filter" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2.5 font-body text-body-md text-on-surface">
+              <option>All Albums</option><option>Midnight Tehran</option><option>Nava-ye Shab</option><option>Synth Persia</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+            <select aria-label="Genre Filter" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-sm text-on-surface">
+              <option>All Genres</option><option>Persian</option><option>International</option><option>Pop</option><option>Hip-Hop</option><option>Electronic</option><option>Traditional</option>
+            </select>
+            <select aria-label="Language Filter" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-sm text-on-surface">
+              <option>All Languages</option><option>Persian</option><option>English</option><option>Instrumental</option>
+            </select>
+            <select aria-label="Status Filter" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-sm text-on-surface">
+              <option>All Statuses</option><option>Published</option><option>Draft</option><option>Featured</option>
+            </select>
+            <select aria-label="Sorting" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-sm text-on-surface">
+              <option>Sort: Most Played</option><option>Sort: Release Date (Newest)</option><option>Sort: Title A–Z</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- BULK ACTIONS BAR -->
+        <section aria-label="Bulk Actions" class="bg-surface-container border border-outline rounded-xl px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface">2 tracks selected</span>
+            <span class="font-body text-body-sm text-on-surface-variant">(Demo selection)</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-outline border border-outline font-label text-label-sm text-on-surface">Publish Selected</button>
+            <button type="button" class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-outline border border-outline font-label text-label-sm text-on-surface">Unpublish Selected</button>
+            <button type="button" class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-outline border border-outline font-label text-label-sm text-on-surface">Change Category</button>
+            <button type="button" onclick="toggleDeleteModal(true)" class="px-3 py-1.5 rounded-full bg-surface border border-outline hover:bg-surface-container-high font-label text-label-sm text-error">Delete Selected</button>
+          </div>
+        </section>
+
+        <!-- TRACKS TABLE -->
+        <section class="bg-surface-container border border-outline rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-start border-collapse">
+              <thead class="bg-surface-container-high border-b border-outline">
+                <tr>
+                  <th class="px-gutter-md py-3.5"><input type="checkbox" aria-label="Select all" class="rounded-sm bg-surface border-outline text-primary focus:ring-primary"></th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Artwork</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Track Name</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Artist</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Album</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Genre</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Duration</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Play Count</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Status</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="hover:bg-surface-container-high">
+                  <td class="px-gutter-md py-3.5"><input type="checkbox" checked aria-label="Select Midnight Tehran" class="rounded-sm bg-surface border-outline text-primary focus:ring-primary"></td>
+                  <td class="px-gutter-md py-3.5"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Midnight Tehran" class="w-11 h-11 rounded-sm object-cover" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg"></td>
+                  <td class="px-gutter-md py-3.5"><button type="button" onclick="openTrackDrawer(&#39;Midnight Tehran&#39;, &#39;Aria Darvish&#39;, &#39;Electronic&#39;, &#39;03:42&#39;)" class="font-title text-title-md text-on-surface hover:text-primary text-start">Midnight Tehran</button></td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Aria Darvish</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Midnight Tehran</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Electronic</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">03:42</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">412,840</td>
+                  <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-surface font-label text-label-sm text-success">Published</span></td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" onclick="openTrackDrawer(&#39;Midnight Tehran&#39;, &#39;Aria Darvish&#39;, &#39;Electronic&#39;, &#39;03:42&#39;)" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Preview</button>
+                      <a href="../admin-music-management/AdminMusicManagement.html#add-track" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Edit</a>
+                      <button type="button" class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm">Featured</button>
+                      <button type="button" onclick="toggleDeleteModal(true)" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-error">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-high">
+                  <td class="px-gutter-md py-3.5"><input type="checkbox" checked aria-label="Select Shiraz Echoes" class="rounded-sm bg-surface border-outline text-primary focus:ring-primary"></td>
+                  <td class="px-gutter-md py-3.5"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB_ztn50C3J1AB-8bBl6DnDQs8Sco49SU80jYJ64F3K3p-hxir1jMmSvCrla6URJBfhW5x2KOzfUV5VE8PWBKOMwTgEY-HqjtJhnwfs_xnmuijuHsNGlzLxeeF_KXFliiw_JNEMKep35ra5sAm3leUWkew9FAe5WAUnkO4vdZir3mDfDBzNc5kGW1GuPV7V2OYuvpWKy851jAm_w6W26rP1WvBjnlIiTnofj7uVJCTGUoG645jJHlJOM7gZjDlu9Q" alt="Shiraz Echoes" class="w-11 h-11 rounded-sm object-cover" data-stitch-original-src="c198b93e0fbbd838===../../images/album_persian_strings.jpg"></td>
+                  <td class="px-gutter-md py-3.5"><button type="button" onclick="openTrackDrawer(&#39;Shiraz Echoes&#39;, &#39;Ostad Bahrami&#39;, &#39;Traditional&#39;, &#39;05:14&#39;)" class="font-title text-title-md text-on-surface hover:text-primary text-start">Shiraz Echoes</button></td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Ostad Bahrami</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Nava-ye Shab</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Traditional</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">05:14</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">328,190</td>
+                  <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-surface font-label text-label-sm text-success">Published</span></td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" onclick="openTrackDrawer(&#39;Shiraz Echoes&#39;, &#39;Ostad Bahrami&#39;, &#39;Traditional&#39;, &#39;05:14&#39;)" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Preview</button>
+                      <a href="../admin-music-management/AdminMusicManagement.html#add-track" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Edit</a>
+                      <button type="button" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Feature</button>
+                      <button type="button" onclick="toggleDeleteModal(true)" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-error">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-high">
+                  <td class="px-gutter-md py-3.5"><input type="checkbox" aria-label="Select Neon Horizon" class="rounded-sm bg-surface border-outline text-primary focus:ring-primary"></td>
+                  <td class="px-gutter-md py-3.5"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCT2rCtKbwANkI1bauj9qu-IVzIe7snBIfb1CqlBKFwjjZfhaOiJaGn4O4QSIXNctDu7-N8ypvabp5D2n1m5KPsC4ExV_TV-Wq-sFXGk4vdYi_Rdd5mB9WTruxqbscN6TYkC3ZyKGyWt2ZCErh-TpUumafzodh5m9EmuCBmAaqVh_jAZpnkEf0c48v3xWwvPJOn4gnCtMdV9qRL1KWoh2asMU1x0AOkzP4yjRPNxA0dBQsZ36b6BznBfN2v" alt="Neon Horizon" class="w-11 h-11 rounded-sm object-cover" data-stitch-original-src="299bef2ac5344a6f===../../images/album_synth_wave.jpg"></td>
+                  <td class="px-gutter-md py-3.5"><button type="button" onclick="openTrackDrawer(&#39;Neon Horizon&#39;, &#39;Tara Kiani&#39;, &#39;Pop&#39;, &#39;03:18&#39;)" class="font-title text-title-md text-on-surface hover:text-primary text-start">Neon Horizon</button></td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Tara Kiani</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Synth Persia</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Pop</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">03:18</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">289,510</td>
+                  <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-surface font-label text-label-sm text-warning">Draft</span></td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" onclick="openTrackDrawer(&#39;Neon Horizon&#39;, &#39;Tara Kiani&#39;, &#39;Pop&#39;, &#39;03:18&#39;)" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Preview</button>
+                      <a href="../admin-music-management/AdminMusicManagement.html#add-track" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Edit</a>
+                      <button type="button" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-success">Publish</button>
+                      <button type="button" onclick="toggleDeleteModal(true)" class="px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-error">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- PAGINATION -->
+          <div class="border-t border-outline px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–3 of 14,820 tracks (Demo)</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-3 py-1 rounded-DEFAULT bg-surface border border-outline font-label text-label-sm text-on-surface-variant">Prev</button>
+              <button type="button" class="px-3 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="px-3 py-1 rounded-DEFAULT bg-surface border border-outline font-label text-label-sm text-on-surface tabular-nums">2</button>
+              <button type="button" class="px-3 py-1 rounded-DEFAULT bg-surface border border-outline font-label text-label-sm text-on-surface tabular-nums">3</button>
+              <button type="button" class="px-3 py-1 rounded-DEFAULT bg-surface border border-outline font-label text-label-sm text-on-surface">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADD / EDIT TRACK FORM -->
+        <section id="add-track" class="bg-surface-container border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface">Add / Edit Track</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">MP3 • WAV • FLAC • Cover • Download &amp; SEO</span>
+          </div>
+          <form onsubmit="event.preventDefault(); alert(&#39;Track saved (Demo).&#39;);" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Track Name (Persian)</span>
+              <input type="text" value="شب‌های تهران" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-persian text-persian-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Track Name (English)</span>
+              <input type="text" value="Midnight Tehran" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Artist</span>
+              <select class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-md text-on-surface">
+                <option>Aria Darvish</option><option>Ostad Bahrami</option><option>Tara Kiani</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Genre</span>
+              <select class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-md text-on-surface">
+                <option>الکترونیک (Electronic)</option><option>موسیقی ایرانی (Persian)</option><option>پاپ (Pop)</option><option>سنتی (Traditional)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Audio Upload &amp; Quality</span>
+              <select class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-md text-on-surface">
+                <option>FLAC Lossless + MP3 320kbps</option><option>MP3 320kbps</option><option>WAV 24-bit</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Download Permission</span>
+              <select class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-md text-on-surface">
+                <option>Authorized (All Users)</option><option>Stream Only</option>
+              </select>
+            </label>
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">SEO Title &amp; Slug</span>
+              <input type="text" value="Midnight Tehran — Aria Darvish | /track/midnight-tehran" class="bg-surface border border-outline rounded-DEFAULT px-3 py-2 font-body text-body-md text-on-surface">
+            </label>
+            <div class="flex items-end justify-end gap-gutter-sm">
+              <button type="button" class="px-4 py-2 rounded-full bg-surface border border-outline font-label text-label-md text-on-surface">Save Draft</button>
+              <button type="submit" class="px-gutter-lg py-2 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">Publish Track</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- TRACK DETAILS SLIDE-OVER DRAWER -->
+  <div id="track-drawer" class="fixed inset-y-0 end-0 z-50 w-full max-w-md bg-surface-container border-s border-outline p-gutter-lg flex flex-col gap-gutter-md hidden">
+    <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+      <h2 class="font-title text-title-lg text-on-surface">Track Details</h2>
+      <button type="button" onclick="closeTrackDrawer()" class="w-8 h-8 rounded-DEFAULT bg-surface border border-outline text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Selected Track Cover" class="w-40 h-40 rounded-lg object-cover border border-outline" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+    <div class="flex flex-col gap-gutter-xs">
+      <h3 id="drawer-title" class="font-headline text-headline-md text-on-surface">Midnight Tehran</h3>
+      <p id="drawer-artist" class="font-body text-body-md text-on-surface-variant">Aria Darvish</p>
+      <p id="drawer-meta" class="font-label text-label-sm text-on-primary-container">Electronic • 03:42</p>
+    </div>
+    <div class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm">
+      <p class="text-on-surface-variant">Format: <span class="text-on-surface">FLAC 24-bit + MP3 320kbps</span></p>
+      <p class="text-on-surface-variant">Download Permission: <span class="text-success">Authorized</span></p>
+      <p class="text-on-surface-variant">Slug: <span class="text-on-surface">/track/midnight-tehran</span></p>
+    </div>
+    <div class="mt-auto flex items-center gap-gutter-sm">
+      <a href="../admin-music-management/AdminMusicManagement.html#add-track" class="flex-1 text-center py-2.5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">Edit Full Track</a>
+      <button type="button" onclick="closeTrackDrawer()" class="px-gutter-lg py-2.5 rounded-full bg-surface border border-outline font-label text-label-md text-on-surface">Close</button>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE DIALOG -->
+  <div id="delete-modal" class="fixed inset-0 z-50 bg-surface/80 backdrop-blur-md flex items-center justify-center p-gutter-md hidden">
+    <div class="w-full max-w-md bg-surface-container border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-title text-title-lg text-on-surface">Confirm Track Deletion</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Are you sure you want to remove the selected track(s) from the catalog? (Demo confirmation)</p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="toggleDeleteModal(false)" class="px-gutter-md py-2 rounded-full bg-surface border border-outline font-label text-label-md text-on-surface">Cancel</button>
+        <button type="button" onclick="toggleDeleteModal(false)" class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      en: { page_title: 'Music Library Management', page_subtitle: 'Search, filter, preview, feature, and bulk-manage all tracks.', nav_dashboard: 'Dashboard', nav_music: 'Music Management', nav_add_track: 'Add New Track', nav_albums: 'Albums', nav_artists: 'Artists', nav_playlists: 'Playlists', nav_categories: 'Categories', nav_users: 'Users', nav_homepage: 'Homepage Management', nav_analytics: 'Analytics', nav_settings: 'Settings', nav_seo: 'SEO', nav_view_site: 'View Website', nav_logout: 'Logout' },
+      fa: { page_title: 'مدیریت آهنگ‌ها', page_subtitle: 'جستجو، فیلتر، پیش‌نمایش و مدیریت گروهی تمام آهنگ‌ها.', nav_dashboard: 'داشبورد', nav_music: 'مدیریت آهنگ‌ها', nav_add_track: 'افزودن آهنگ جدید', nav_albums: 'آلبوم‌ها', nav_artists: 'هنرمندان', nav_playlists: 'پلی‌لیست‌ها', nav_categories: 'دسته‌بندی‌ها', nav_users: 'کاربران', nav_homepage: 'مدیریت صفحه اصلی', nav_analytics: 'آمار و تحلیل', nav_settings: 'تنظیمات', nav_seo: 'سئو (SEO)', nav_view_site: 'مشاهده سایت', nav_logout: 'خروج' }
+    };
+    function setAdminLang(lang) {
+      const html = document.documentElement; html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('font-persian', lang === 'fa'); document.body.classList.toggle('font-body', lang !== 'fa');
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (I18N[lang][k]) el.textContent = I18N[lang][k]; });
+      document.getElementById('btn-lang-fa').className = lang === 'fa' ? 'px-3 py-1 rounded-full bg-primary text-on-primary font-persian text-persian-sm' : 'px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-persian text-persian-sm';
+      document.getElementById('btn-lang-en').className = lang === 'en' ? 'px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm' : 'px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+    }
+    function toggleMobileDrawer(open) {
+      const s = document.getElementById('admin-sidebar'), b = document.getElementById('mobile-backdrop');
+      if (open) { s.classList.remove('-translate-x-full', 'rtl:translate-x-full'); b.classList.remove('hidden'); }
+      else { s.classList.add('-translate-x-full', 'rtl:translate-x-full'); b.classList.add('hidden'); }
+    }
+    function toggleSidebarCollapse() {
+      const s = document.getElementById('admin-sidebar'), c = s.classList.toggle('lg:w-20');
+      s.classList.toggle('lg:w-64', !c);
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('lg:hidden', c));
+    }
+    function openTrackDrawer(title, artist, genre, dur) {
+      document.getElementById('drawer-title').textContent = title;
+      document.getElementById('drawer-artist').textContent = artist;
+      document.getElementById('drawer-meta').textContent = genre + ' • ' + dur;
+      document.getElementById('track-drawer').classList.remove('hidden');
+    }
+    function closeTrackDrawer() { document.getElementById('track-drawer').classList.add('hidden'); }
+    function toggleDeleteModal(show) { document.getElementById('delete-modal').classList.toggle('hidden', !show); }
+  </script>
+
+
+</body></html>
