@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="en" dir="ltr" id="app-root"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LORD MUSIC — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a155d6b928360854===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5092F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#BF0024',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#410006',
+        'on-primary-container': '#FFDAD8',
+        'surface': '#0B0B0B',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#191919',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#222222',
+        'on-surface-container-high': '#FFFFFF',
+        'on-surface-variant': '#A1A1A1',
+        'outline': '#313030',
+        'outline-variant': '#1C1B1B',
+        'success': '#22C55E',
+        'on-success': '#0B0B0B',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0B',
+        'error': '#FF5449',
+        'on-error': '#0B0B0B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'persian': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'persian-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'persian-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'persian-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-reveal': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-reveal': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 h-18 bg-surface/95 backdrop-blur-md border-b border-outline px-gutter-md lg:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="toggleMobileSidebar()" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-title-lg">menu</span>
+        </button>
+        <a href="Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBi9pF5GG1Jqiq0d-TxWp4b4Iqboqq33dxjN8QWW0rfDfIHwevhBKP7U2heZoxcpYsqsqfCzswG-4WCigijRZGEEAIuXVfSotcktcPHaEYJ3IIuJZcm2pW7LUK_efYm1pLbgCbM3cjP_42u_j_nFqcP2JHPXjD217U7op3aVkCfoMVu6apBNNjx-aVIneUPsAmPWbn3iFMFZBCg7dno_WdKzvN2UyiMrOwL1AXHbBcst2cywX_pe40MjQAJ" alt="LORD MUSIC Logo" class="w-9 h-9 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="fd5538bb0ead2ae2===../../uploads/glossy-red-audio-wave-emblem-2242b2.png">
+          <span class="font-display text-title-md tracking-wider text-on-surface" data-design-text-token="title-md">LORD MUSIC</span>
+        </a>
+        <nav aria-label="Primary Header" class="hidden md:flex items-center gap-gutter-md ms-gutter-lg">
+          <a href="Home.html" class="font-label text-label-lg text-on-surface border-b-2 border-primary pb-1" data-i18n="nav_home" data-design-text-token="label-lg">Home</a>
+          <a href="../explore-search/ExploreSearch.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-i18n="nav_explore" data-design-text-token="label-lg">Explore</a>
+          <a href="../explore-search/ExploreSearch.html#search" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-i18n="nav_search" data-design-text-token="label-lg">Search</a>
+          <a href="../music-library/MusicLibrary.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-i18n="nav_library" data-design-text-token="label-lg">Library</a>
+          <a href="../playlist/Playlist.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-i18n="nav_playlists" data-design-text-token="label-lg">Playlists</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Language Switcher -->
+        <div class="inline-flex items-center bg-surface-container border border-outline rounded-full p-1" role="group" aria-label="Language Switcher">
+          <button type="button" onclick="setLang(&#39;en&#39;)" id="btn-lang-en" class="px-3 py-1 rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change">EN</button>
+          <button type="button" onclick="setLang(&#39;fa&#39;)" id="btn-lang-fa" class="px-3 py-1 rounded-full font-persian text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">فا</button>
+        </div>
+        <!-- User Profile Link -->
+        <a href="../user-panel/UserPanel.html" class="flex items-center gap-gutter-sm bg-surface-container hover:bg-surface-container-high border border-outline rounded-full p-1 pe-3 transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVwsmaivfBddnjHIaPkgGm5i3QV7oiR1zAthjWxOfkS78Y7RMCGJCUyffhkfTs1dffzjSkK8sw86OYH2WwmZu6qh5VPOhhsia9e6eZVKI63KrPib3LqNrhETMcDZTQZA0Pbl72dFvqisdLquPQPx8QfSNic4EP9F2vu3uC6ET8Sjaco85gR-RiHfa7M2eBpmmW5-cZ7XDMY-5JUlmJp4X0QwFNTWScaIX7xEWI1MM_ORzjx9jb" alt="User Profile" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="275a6894395022d1===../../images/user_avatar.jpg">
+          <span class="hidden sm:inline font-label text-label-md text-on-surface" data-i18n="nav_profile" data-design-text-token="label-md">Kian</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Body with Persistent Sidebar -->
+    <div class="flex-1 flex">
+      <!-- Sidebar -->
+      <aside id="app-sidebar" class="hidden lg:flex flex-col w-64 shrink-0 bg-surface border-e border-outline p-gutter-md gap-gutter-lg min-h-screen">
+        <nav aria-label="Sidebar Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="Home.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT bg-surface-container text-on-surface border-s-4 border-primary">
+            <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+            <span class="font-label text-label-lg" data-i18n="nav_home" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../explore-search/ExploreSearch.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg">explore</span>
+            <span class="font-label text-label-lg" data-i18n="nav_explore" data-design-text-token="label-lg">Explore</span>
+          </a>
+          <a href="../explore-search/ExploreSearch.html#search" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg">search</span>
+            <span class="font-label text-label-lg" data-i18n="nav_search" data-design-text-token="label-lg">Search</span>
+          </a>
+          <a href="../music-library/MusicLibrary.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg">library_music</span>
+            <span class="font-label text-label-lg" data-i18n="side_library" data-design-text-token="label-lg">Your Library</span>
+          </a>
+        </nav>
+
+        <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../playlist/Playlist.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg">queue_music</span>
+            <span class="font-label text-label-lg" data-i18n="nav_playlists" data-design-text-token="label-lg">Playlists</span>
+          </a>
+          <a href="../music-library/MusicLibrary.html#liked" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg">favorite</span>
+            <span class="font-label text-label-lg" data-i18n="side_liked" data-design-text-token="label-lg">Liked Songs</span>
+          </a>
+          <a href="../artist-profile/ArtistProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg">artist</span>
+            <span class="font-label text-label-lg" data-i18n="side_artists" data-design-text-token="label-lg">Artists</span>
+          </a>
+        </div>
+
+        <div class="mt-auto bg-surface-container rounded-md p-gutter-md border border-outline flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-primary-container uppercase" data-design-text-token="label-sm">Demo Mode</span>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">LORD MUSIC Audio Engine (Frontend Prototype)</p>
+          <a href="../language-selection/LanguageSelection.html" class="font-label text-label-sm text-on-surface hover:text-primary transition-colors">Change Language</a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 px-gutter-md lg:px-gutter-xl py-gutter-lg pb-32 flex flex-col gap-section">
+        <!-- Cinematic Hero Section -->
+        <section class="relative rounded-xl overflow-hidden border border-outline min-h-80 flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGln257z4NhbWPNn7PnPjqRwCYoKwnNmFzXXgmhqKO79sI-MXkDxVIA-CleCE1hi2GBgPXO2RhTUgWB6aIeFww4bStMCQeNqKD-MG-9tAEIhOERiBmbQkW2tDhbEi9jXFsTJoMACTotDAuhQqGyW3umOT9e3O_n5lcHSHbXvkRw7LW39rvGLMTmRUQu8S2oHMxMm6BAdOBywwuZK_Tm5NrKwn4EnsbufhJyteOsqimPaqKr5o0" alt="LORD MUSIC Live Stage" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="e222f12dc8696844===../../images/hero_concert.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-transparent"></div>
+          <div class="relative z-10 p-gutter-lg md:p-gutter-xl max-w-2xl flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">
+              LORD MUSIC PREMIERE
+            </span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-i18n="hero_title" data-design-text-token="display-lg">
+              YOUR MUSIC. YOUR WORLD.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-i18n="hero_sub" data-design-text-token="body-lg">
+              Discover, Stream and Experience Music Without Limits.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../explore-search/ExploreSearch.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded-full transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-i18n="cta_explore" data-design-text-token="label-lg">Explore Music</span>
+              </a>
+              <button type="button" onclick="playTrack(&#39;Midnight Tehran&#39;, &#39;Aria Darvish&#39;, &#39;../../images/album_tehran.jpg&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high/90 hover:bg-outline text-on-surface border border-outline px-gutter-lg py-3 rounded-full transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                <span class="font-label text-label-lg" data-i18n="cta_listen" data-design-text-token="label-lg">Start Listening</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 1: Made For You -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_made" data-design-text-token="headline-md">Made For You</h2>
+            <a href="../explore-search/ExploreSearch.html" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors">View all</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="group bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-md transition-colors duration-card-reveal">
+              <div class="relative aspect-square rounded-sm overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Midnight Tehran" class="w-full h-full object-cover" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+                <button type="button" onclick="playTrack(&#39;Midnight Tehran&#39;, &#39;Aria Darvish&#39;, &#39;../../images/album_tehran.jpg&#39;)" aria-label="Play Midnight Tehran" class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-card-reveal absolute bottom-3 right-3 w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+              </div>
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <a href="../album-track-details/AlbumTrackDetails.html" class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface hover:text-primary truncate" data-design-text-token="title-md">Midnight Tehran</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Aria Darvish</p>
+                </a>
+                <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="text-on-surface-variant hover:text-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md">favorite</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="group bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-md transition-colors duration-card-reveal">
+              <div class="relative aspect-square rounded-sm overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_ztn50C3J1AB-8bBl6DnDQs8Sco49SU80jYJ64F3K3p-hxir1jMmSvCrla6URJBfhW5x2KOzfUV5VE8PWBKOMwTgEY-HqjtJhnwfs_xnmuijuHsNGlzLxeeF_KXFliiw_JNEMKep35ra5sAm3leUWkew9FAe5WAUnkO4vdZir3mDfDBzNc5kGW1GuPV7V2OYuvpWKy851jAm_w6W26rP1WvBjnlIiTnofj7uVJCTGUoG645jJHlJOM7gZjDlu9Q" alt="Persian Strings" class="w-full h-full object-cover" data-stitch-original-src="c198b93e0fbbd838===../../images/album_persian_strings.jpg">
+                <button type="button" onclick="playTrack(&#39;Shiraz Echoes&#39;, &#39;Ostad Bahrami&#39;, &#39;../../images/album_persian_strings.jpg&#39;)" aria-label="Play Shiraz Echoes" class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-card-reveal absolute bottom-3 right-3 w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+              </div>
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <a href="../album-track-details/AlbumTrackDetails.html" class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface hover:text-primary truncate" data-design-text-token="title-md">Shiraz Echoes</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Ostad Bahrami</p>
+                </a>
+                <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="text-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="group bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-md transition-colors duration-card-reveal">
+              <div class="relative aspect-square rounded-sm overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT2rCtKbwANkI1bauj9qu-IVzIe7snBIfb1CqlBKFwjjZfhaOiJaGn4O4QSIXNctDu7-N8ypvabp5D2n1m5KPsC4ExV_TV-Wq-sFXGk4vdYi_Rdd5mB9WTruxqbscN6TYkC3ZyKGyWt2ZCErh-TpUumafzodh5m9EmuCBmAaqVh_jAZpnkEf0c48v3xWwvPJOn4gnCtMdV9qRL1KWoh2asMU1x0AOkzP4yjRPNxA0dBQsZ36b6BznBfN2v" alt="Crimson Pulse" class="w-full h-full object-cover" data-stitch-original-src="299bef2ac5344a6f===../../images/album_synth_wave.jpg">
+                <button type="button" onclick="playTrack(&#39;Crimson Pulse&#39;, &#39;Nora Vance&#39;, &#39;../../images/album_synth_wave.jpg&#39;)" aria-label="Play Crimson Pulse" class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-card-reveal absolute bottom-3 right-3 w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+              </div>
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <a href="../album-track-details/AlbumTrackDetails.html" class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface hover:text-primary truncate" data-design-text-token="title-md">Crimson Pulse</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Nora Vance</p>
+                </a>
+                <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="text-on-surface-variant hover:text-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md">favorite</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="group bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-md transition-colors duration-card-reveal">
+              <div class="relative aspect-square rounded-sm overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrANoI0URK3R7vcbeTYfm01XunRGbsp4cxPlUcn-Qg4B2CrKm4uQS8eFU5JckEPwsI93cWJiWscsLexGcKx8rrWkNjkmEGXhq9CimK_WOtbzbQXQ1lu1iPF48wEgFEOVOyDRmxFZ7psQT-xuxnZtf-oipuBBb_QjZXua4rPufnHmhVKj0xSzL6nzassDn8dTo4e8R4zmStvlmrSsmOBuUv6FzkqAME0bVzR07wfWl49cnvj3B7kaAxJGF4xn51FF" alt="Night Drive" class="w-full h-full object-cover" data-stitch-original-src="75a67696184ae882===../../images/playlist_night_drive.jpg">
+                <button type="button" onclick="playTrack(&#39;Nocturne Highway&#39;, &#39;Sina K&#39;, &#39;../../images/playlist_night_drive.jpg&#39;)" aria-label="Play Nocturne Highway" class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-card-reveal absolute bottom-3 right-3 w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+              </div>
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <a href="../playlist/Playlist.html" class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface hover:text-primary truncate" data-design-text-token="title-md">Nocturne Highway</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Sina K</p>
+                </a>
+                <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="text-on-surface-variant hover:text-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md">favorite</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 2 & 3: Trending Now & New Releases -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_trending" data-design-text-token="headline-md">Trending Now</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-sm flex items-center justify-between gap-gutter-md transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8UogVNIWcQ8hoiiIBmI721UrAZgJI4_SVXRpJn_-nz5Wwv102baGhe6iyihkR3T6vvijIsZt3DfF04Ugn1D7XoTT3Mpl0MKNkffj8qThZhQlOW_Jj_cQN9C-NGdCBF1MV5NGXvjwJNP5xGkMLK9DYEqLxkeFkAzwKYC78fuRGHZfipRS7EkmONzy-rHPVBjx1lQtOcsVItqXT6f2seJ_NypBXUVMu5Dgdgy1D08erDT3tkpt4jpgpsgm-" alt="Velvet Horizon" class="w-14 h-14 rounded-sm object-cover shrink-0" data-stitch-original-src="2aea65d8d8694f6a===../../images/album_vinyl_gold.jpg">
+                  <div class="min-w-0">
+                    <a href="../album-track-details/AlbumTrackDetails.html" class="font-title text-title-md text-on-surface hover:text-primary block truncate">Velvet Horizon</a>
+                    <a href="../artist-profile/ArtistProfile.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface block truncate">Darius &amp; The Echoes</a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-title-md">favorite</span>
+                  </button>
+                  <button type="button" onclick="playTrack(&#39;Velvet Horizon&#39;, &#39;Darius &amp; The Echoes&#39;, &#39;../../images/album_vinyl_gold.jpg&#39;)" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-sm flex items-center justify-between gap-gutter-md transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Baraneh" class="w-14 h-14 rounded-sm object-cover shrink-0" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+                  <div class="min-w-0">
+                    <a href="../album-track-details/AlbumTrackDetails.html" class="font-persian text-persian-md text-on-surface hover:text-primary block truncate">بارانه شب</a>
+                    <a href="../artist-profile/ArtistProfile.html" class="font-persian text-persian-sm text-on-surface-variant hover:text-on-surface block truncate">آریا درویش</a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="w-9 h-9 rounded-full flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                  </button>
+                  <button type="button" onclick="playTrack(&#39;بارانه شب&#39;, &#39;آریا درویش&#39;, &#39;../../images/album_tehran.jpg&#39;)" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_new" data-design-text-token="headline-md">New Releases</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-sm flex items-center justify-between gap-gutter-md transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT2rCtKbwANkI1bauj9qu-IVzIe7snBIfb1CqlBKFwjjZfhaOiJaGn4O4QSIXNctDu7-N8ypvabp5D2n1m5KPsC4ExV_TV-Wq-sFXGk4vdYi_Rdd5mB9WTruxqbscN6TYkC3ZyKGyWt2ZCErh-TpUumafzodh5m9EmuCBmAaqVh_jAZpnkEf0c48v3xWwvPJOn4gnCtMdV9qRL1KWoh2asMU1x0AOkzP4yjRPNxA0dBQsZ36b6BznBfN2v" alt="Neon Caspian" class="w-14 h-14 rounded-sm object-cover shrink-0" data-stitch-original-src="299bef2ac5344a6f===../../images/album_synth_wave.jpg">
+                  <div class="min-w-0">
+                    <a href="../album-track-details/AlbumTrackDetails.html" class="font-title text-title-md text-on-surface hover:text-primary block truncate">Neon Caspian</a>
+                    <a href="../artist-profile/ArtistProfile.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface block truncate">Laleh &amp; Ramin</a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-title-md">favorite</span>
+                  </button>
+                  <button type="button" onclick="playTrack(&#39;Neon Caspian&#39;, &#39;Laleh &amp; Ramin&#39;, &#39;../../images/album_synth_wave.jpg&#39;)" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-sm flex items-center justify-between gap-gutter-md transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_ztn50C3J1AB-8bBl6DnDQs8Sco49SU80jYJ64F3K3p-hxir1jMmSvCrla6URJBfhW5x2KOzfUV5VE8PWBKOMwTgEY-HqjtJhnwfs_xnmuijuHsNGlzLxeeF_KXFliiw_JNEMKep35ra5sAm3leUWkew9FAe5WAUnkO4vdZir3mDfDBzNc5kGW1GuPV7V2OYuvpWKy851jAm_w6W26rP1WvBjnlIiTnofj7uVJCTGUoG645jJHlJOM7gZjDlu9Q" alt="Tar &amp; Silence" class="w-14 h-14 rounded-sm object-cover shrink-0" data-stitch-original-src="c198b93e0fbbd838===../../images/album_persian_strings.jpg">
+                  <div class="min-w-0">
+                    <a href="../album-track-details/AlbumTrackDetails.html" class="font-title text-title-md text-on-surface hover:text-primary block truncate">Tar &amp; Silence</a>
+                    <a href="../artist-profile/ArtistProfile.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface block truncate">Ostad Bahrami</a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <button type="button" onclick="toggleLike(this)" aria-label="Favorite" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-title-md">favorite</span>
+                  </button>
+                  <button type="button" onclick="playTrack(&#39;Tar &amp; Silence&#39;, &#39;Ostad Bahrami&#39;, &#39;../../images/album_persian_strings.jpg&#39;)" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Section 4: Popular Artists -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_artists" data-design-text-token="headline-md">Popular Artists</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+            <a href="../artist-profile/ArtistProfile.html" class="group bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center gap-gutter-md transition-colors">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI7O4sMgpjb-MJbUsJyaYHDG8XXgK97AkYVAI5ycEXNVt5C1zCWclzsHUOUTGyZExQwnSaexjicFKQunk3NyjywDm_ncFSJ-gUZ77vXkJgd2PlaaGA9XyStyQnXMvGai2MIRN4pMZ4UbH2rCCaX1yWMws-eve5omig-EYLgiVyly9gycpU_20TyLOZJ4wByuWymQ_0cfuUxYTR7L3_T71ZFuj_CcvDg75AFLLehrpBXUHJZapXg5dftwNi" alt="Aria Darvish" class="w-20 h-20 rounded-full object-cover border-2 border-outline group-hover:border-primary transition-colors shrink-0" data-stitch-original-src="974c36ae37081961===../../images/artist_portrait_1.jpg">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Aria Darvish</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Persian Electronic</p>
+              </div>
+            </a>
+            <a href="../artist-profile/ArtistProfile.html" class="group bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center gap-gutter-md transition-colors">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBMiFKFJb08w0S0N034xNTxYQfFw2H-Gv-5zpKHVjMQDXgrlvdQRW9BodQr-_wmR7hGqCFARMDGYr99kMdgNFQIVOyjxPg6Y-382N2pGQhZiRnC4nLWmK_5Bv0eRtM9XDE0N4SuoSXeytep1CKvhrTV9XEVwKt2ngelRSucKrFLWTi1TNnxyCJ9o5Yp0bJ_G-DymrABR03dEcb5Y-wkPdjvxlKAHu9m0HP5bQd3a8MUT1JFlF2WmEgsE3n9Q" alt="Nora Vance" class="w-20 h-20 rounded-full object-cover border-2 border-outline group-hover:border-primary transition-colors shrink-0" data-stitch-original-src="7e057109c72e9337===../../images/artist_portrait_2.jpg">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Nora Vance</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">International Pop</p>
+              </div>
+            </a>
+            <a href="../artist-profile/ArtistProfile.html" class="group bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center gap-gutter-md transition-colors">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6ePsFkpLRMv0RQB4Sv6nbmSa8VZuQ2QW0pSCm0yKif_HAXZ1VarU7f-rKbwF6sJK-Yok2dz9SC7yrxQNUI0YjA1HADey8APZ9kYlIUiKo1b62NGaoGMzQ7FZcp-VXvtOMOMcfSsmVkxJoS7EG3j8FBa67oR7zjxqU3Ypt0X6IttJu5qyUTx0SRIT12fDLXnNfdmZ967x-PJw5MeZTPTXQrT__ZuAGFfYP3o3RwTvN2sa7K_i-R1otWq6EbA" alt="Ostad Bahrami" class="w-20 h-20 rounded-full object-cover border-2 border-outline group-hover:border-primary transition-colors shrink-0" data-stitch-original-src="41c632e216a03b6b===../../images/artist_portrait_3.jpg">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Ostad Bahrami</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Traditional &amp; Classical</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 5, 6, 7: Featured Albums, Persian Music, International Music -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_featured" data-design-text-token="headline-md">Featured Albums • Persian &amp; International</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <a href="../album-track-details/AlbumTrackDetails.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8UogVNIWcQ8hoiiIBmI721UrAZgJI4_SVXRpJn_-nz5Wwv102baGhe6iyihkR3T6vvijIsZt3DfF04Ugn1D7XoTT3Mpl0MKNkffj8qThZhQlOW_Jj_cQN9C-NGdCBF1MV5NGXvjwJNP5xGkMLK9DYEqLxkeFkAzwKYC78fuRGHZfipRS7EkmONzy-rHPVBjx1lQtOcsVItqXT6f2seJ_NypBXUVMu5Dgdgy1D08erDT3tkpt4jpgpsgm-" alt="Obsidian Sessions" class="w-full aspect-square rounded-sm object-cover" data-stitch-original-src="2aea65d8d8694f6a===../../images/album_vinyl_gold.jpg">
+              <span class="font-label text-label-sm text-on-primary-container uppercase">Featured Album</span>
+              <h3 class="font-title text-title-md text-on-surface">Obsidian Sessions</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">International • 10 Tracks</p>
+            </a>
+            <a href="../album-track-details/AlbumTrackDetails.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_ztn50C3J1AB-8bBl6DnDQs8Sco49SU80jYJ64F3K3p-hxir1jMmSvCrla6URJBfhW5x2KOzfUV5VE8PWBKOMwTgEY-HqjtJhnwfs_xnmuijuHsNGlzLxeeF_KXFliiw_JNEMKep35ra5sAm3leUWkew9FAe5WAUnkO4vdZir3mDfDBzNc5kGW1GuPV7V2OYuvpWKy851jAm_w6W26rP1WvBjnlIiTnofj7uVJCTGUoG645jJHlJOM7gZjDlu9Q" alt="Nava-ye Shab" class="w-full aspect-square rounded-sm object-cover" data-stitch-original-src="c198b93e0fbbd838===../../images/album_persian_strings.jpg">
+              <span class="font-label text-label-sm text-on-primary-container uppercase">Persian Music</span>
+              <h3 class="font-persian text-persian-md text-on-surface">نوای شب</h3>
+              <p class="font-persian text-persian-sm text-on-surface-variant">سنتی و تلفیقی</p>
+            </a>
+            <a href="../album-track-details/AlbumTrackDetails.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT2rCtKbwANkI1bauj9qu-IVzIe7snBIfb1CqlBKFwjjZfhaOiJaGn4O4QSIXNctDu7-N8ypvabp5D2n1m5KPsC4ExV_TV-Wq-sFXGk4vdYi_Rdd5mB9WTruxqbscN6TYkC3ZyKGyWt2ZCErh-TpUumafzodh5m9EmuCBmAaqVh_jAZpnkEf0c48v3xWwvPJOn4gnCtMdV9qRL1KWoh2asMU1x0AOkzP4yjRPNxA0dBQsZ36b6BznBfN2v" alt="London Rain" class="w-full aspect-square rounded-sm object-cover" data-stitch-original-src="299bef2ac5344a6f===../../images/album_synth_wave.jpg">
+              <span class="font-label text-label-sm text-on-primary-container uppercase">International Music</span>
+              <h3 class="font-title text-title-md text-on-surface">London Rain</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Electronic • Nora Vance</p>
+            </a>
+            <a href="../playlist/Playlist.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrANoI0URK3R7vcbeTYfm01XunRGbsp4cxPlUcn-Qg4B2CrKm4uQS8eFU5JckEPwsI93cWJiWscsLexGcKx8rrWkNjkmEGXhq9CimK_WOtbzbQXQ1lu1iPF48wEgFEOVOyDRmxFZ7psQT-xuxnZtf-oipuBBb_QjZXua4rPufnHmhVKj0xSzL6nzassDn8dTo4e8R4zmStvlmrSsmOBuUv6FzkqAME0bVzR07wfWl49cnvj3B7kaAxJGF4xn51FF" alt="Recommended Playlist" class="w-full aspect-square rounded-sm object-cover" data-stitch-original-src="75a67696184ae882===../../images/playlist_night_drive.jpg">
+              <span class="font-label text-label-sm text-on-primary-container uppercase">Recommended Playlist</span>
+              <h3 class="font-title text-title-md text-on-surface">Tehran Late Night</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Curated • 24 Tracks</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 8 & 9: Recently Played & Recommended Playlists -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_recent" data-design-text-token="headline-md">Recently Played &amp; Recommended Playlists</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <a href="../playlist/Playlist.html" class="bg-surface-container hover:bg-surface-container-high border border-outline rounded-md p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Recently Played" class="w-16 h-16 rounded-sm object-cover" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Persian Deep Beats</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Recently Played • 18 Tracks</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">play_circle</span>
+            </a>
+            <a href="../playlist/Playlist.html" class="bg-surface-container hover:bg-surface-container-high border border-outline rounded-md p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8UogVNIWcQ8hoiiIBmI721UrAZgJI4_SVXRpJn_-nz5Wwv102baGhe6iyihkR3T6vvijIsZt3DfF04Ugn1D7XoTT3Mpl0MKNkffj8qThZhQlOW_Jj_cQN9C-NGdCBF1MV5NGXvjwJNP5xGkMLK9DYEqLxkeFkAzwKYC78fuRGHZfipRS7EkmONzy-rHPVBjx1lQtOcsVItqXT6f2seJ_NypBXUVMu5Dgdgy1D08erDT3tkpt4jpgpsgm-" alt="Recommended Playlist" class="w-16 h-16 rounded-sm object-cover" data-stitch-original-src="2aea65d8d8694f6a===../../images/album_vinyl_gold.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Acoustic &amp; Soundtrack</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Recommended • 32 Tracks</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">play_circle</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Global Fixed Bottom Music Player -->
+    <div id="global-player" class="fixed bottom-0 inset-x-0 z-40 bg-surface-container/95 backdrop-blur-md border-t border-outline px-gutter-md lg:px-gutter-lg py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <!-- Track Info -->
+        <div class="flex items-center gap-gutter-sm min-w-0 flex-1 md:flex-none md:w-1/3">
+          <img id="player-art" src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Current Track" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+          <div class="min-w-0">
+            <p id="player-title" class="font-title text-title-md text-on-surface truncate">Midnight Tehran</p>
+            <p id="player-artist" class="font-body text-body-sm text-on-surface-variant truncate">Aria Darvish</p>
+          </div>
+          <button type="button" onclick="toggleLike(this)" aria-label="Like current track" class="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </button>
+        </div>
+
+        <!-- Center Controls & Progress -->
+        <div class="flex flex-col items-center gap-gutter-xs shrink-0 md:w-full md:max-w-md">
+          <div class="flex items-center gap-gutter-md">
+            <button type="button" aria-label="Shuffle" class="hidden sm:inline-flex text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-md">shuffle</span></button>
+            <button type="button" aria-label="Previous" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-lg">skip_previous</span></button>
+            <button type="button" onclick="togglePlay(this)" aria-label="Play or Pause" class="w-10 h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary flex items-center justify-center transition-transform hover:scale-105">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+            </button>
+            <button type="button" aria-label="Next" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-lg">skip_next</span></button>
+            <button type="button" aria-label="Repeat" class="hidden sm:inline-flex text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-md">repeat</span></button>
+          </div>
+          <div class="hidden sm:flex items-center gap-gutter-sm w-full">
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums">01:24</span>
+            <div class="flex-1 h-1 bg-surface-container-high rounded-full overflow-hidden">
+              <div class="w-2/5 h-full bg-primary rounded-full"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums">03:42</span>
+          </div>
+        </div>
+
+        <!-- Volume, Queue & Expand -->
+        <div class="hidden md:flex items-center justify-end gap-gutter-sm w-1/3">
+          <button type="button" aria-label="Queue" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-md">queue_music</span></button>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant">volume_up</span>
+          <div class="w-20 h-1 bg-surface-container-high rounded-full overflow-hidden">
+            <div class="w-3/4 h-full bg-on-surface rounded-full"></div>
+          </div>
+          <button type="button" onclick="toggleExpandedPlayer()" aria-label="Expand Full Screen Player" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-title-md">open_in_full</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expanded Full-Screen Player Overlay -->
+    <div id="expanded-player" hidden class="fixed inset-0 z-50 bg-surface/95 backdrop-blur-md flex flex-col items-center justify-center p-gutter-xl gap-gutter-xl">
+      <button type="button" onclick="toggleExpandedPlayer()" aria-label="Close Full Screen Player" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-surface-container border border-outline text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg">close_fullscreen</span>
+      </button>
+      <img id="exp-art" src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Expanded Artwork" class="w-72 h-72 md:w-96 md:h-96 rounded-xl object-cover border border-outline" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+      <div class="text-center flex flex-col gap-gutter-xs">
+        <h2 id="exp-title" class="font-display text-headline-lg text-on-surface">Midnight Tehran</h2>
+        <p id="exp-artist" class="font-body text-body-lg text-on-surface-variant">Aria Darvish</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        nav_home: 'Home', nav_explore: 'Explore', nav_search: 'Search', nav_library: 'Library',
+        nav_playlists: 'Playlists', nav_profile: 'Kian', side_library: 'Your Library',
+        side_liked: 'Liked Songs', side_artists: 'Artists',
+        hero_title: 'YOUR MUSIC. YOUR WORLD.', hero_sub: 'Discover, Stream and Experience Music Without Limits.',
+        cta_explore: 'Explore Music', cta_listen: 'Start Listening',
+        sec_made: 'Made For You', sec_trending: 'Trending Now', sec_new: 'New Releases',
+        sec_artists: 'Popular Artists', sec_featured: 'Featured Albums • Persian & International',
+        sec_recent: 'Recently Played & Recommended Playlists'
+      },
+      fa: {
+        nav_home: 'خانه', nav_explore: 'کاوش', nav_search: 'جستجو', nav_library: 'آرشیو',
+        nav_playlists: 'پلی‌لیست‌ها', nav_profile: 'کیان', side_library: 'آرشیو من',
+        side_liked: 'آهنگ‌های موردعلاقه', side_artists: 'هنرمندان',
+        hero_title: 'موسیقی تو. دنیای تو.', hero_sub: 'کشف، پخش و تجربه موسیقی ایرانی و بین‌المللی بدون محدودیت.',
+        cta_explore: 'کاوش موسیقی', cta_listen: 'شروع پخش',
+        sec_made: 'پیشنهاد برای شما', sec_trending: 'داغ‌ترین‌های امروز', sec_new: 'تازه‌های موسیقی',
+        sec_artists: 'هنرمندان محبوب', sec_featured: 'آلبوم‌های برگزیده • ایرانی و بین‌المللی',
+        sec_recent: 'پخش‌شده‌های اخیر و پلی‌لیست‌ها'
+      }
+    };
+
+    function setLang(lang) {
+      const root = document.getElementById('app-root');
+      root.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+      root.setAttribute('lang', lang);
+      document.body.classList.toggle('font-persian', lang === 'fa');
+      document.body.classList.toggle('font-body', lang !== 'fa');
+      document.getElementById('btn-lang-en').className = lang === 'en' ? 'px-3 py-1 rounded-full font-label text-label-sm bg-primary text-on-primary' : 'px-3 py-1 rounded-full font-label text-label-sm text-on-surface-variant';
+      document.getElementById('btn-lang-fa').className = lang === 'fa' ? 'px-3 py-1 rounded-full font-persian text-label-sm bg-primary text-on-primary' : 'px-3 py-1 rounded-full font-persian text-label-sm text-on-surface-variant';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      try { localStorage.setItem('lordmusic_lang', lang); } catch (e) {}
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('hidden');
+      sb.classList.toggle('fixed');
+      sb.classList.toggle('inset-y-0');
+      sb.classList.toggle('z-40');
+    }
+
+    function playTrack(title, artist, art) {
+      document.getElementById('player-title').textContent = title;
+      document.getElementById('player-artist').textContent = artist;
+      document.getElementById('player-art').src = art;
+      document.getElementById('exp-title').textContent = title;
+      document.getElementById('exp-artist').textContent = artist;
+      document.getElementById('exp-art').src = art;
+    }
+
+    function togglePlay(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      icon.textContent = icon.textContent === 'pause' ? 'play_arrow' : 'pause';
+    }
+
+    function toggleLike(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const filled = icon.style.fontVariationSettings.includes('1');
+      icon.style.fontVariationSettings = filled ? "'FILL' 0" : "'FILL' 1";
+      btn.classList.toggle('text-primary', !filled);
+      btn.classList.toggle('text-on-surface-variant', filled);
+    }
+
+    function toggleExpandedPlayer() {
+      const el = document.getElementById('expanded-player');
+      el.hidden = !el.hidden;
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      let lang = params.get('lang');
+      if (!lang) {
+        try { lang = localStorage.getItem('lordmusic_lang'); } catch (e) {}
+      }
+      if (lang === 'fa') setLang('fa');
+    })();
+  </script>
+
+
+</body></html>

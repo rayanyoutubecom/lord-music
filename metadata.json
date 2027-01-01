@@ -1,0 +1,6 @@
+{
+  "name": "LORD MUSIC",
+  "description": "Online Music Streaming, Discovery, Archive, and Download Platform — Bilingual Persian (RTL) & English (LTR) with full Super Admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

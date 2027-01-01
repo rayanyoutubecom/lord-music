@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LORD MUSIC — User Panel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a155d6b928360854===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5092F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#BF0024',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#410006',
+        'on-primary-container': '#FFDAD8',
+        'surface': '#0B0B0B',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#191919',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#222222',
+        'on-surface-container-high': '#FFFFFF',
+        'on-surface-variant': '#A1A1A1',
+        'outline': '#313030',
+        'outline-variant': '#1C1B1B',
+        'success': '#22C55E',
+        'on-success': '#0B0B0B',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0B',
+        'error': '#FF5449',
+        'on-error': '#0B0B0B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'persian': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'persian-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'persian-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'persian-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-reveal': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-reveal': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 h-18 bg-surface/95 backdrop-blur-md border-b border-outline px-gutter-md lg:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBi9pF5GG1Jqiq0d-TxWp4b4Iqboqq33dxjN8QWW0rfDfIHwevhBKP7U2heZoxcpYsqsqfCzswG-4WCigijRZGEEAIuXVfSotcktcPHaEYJ3IIuJZcm2pW7LUK_efYm1pLbgCbM3cjP_42u_j_nFqcP2JHPXjD217U7op3aVkCfoMVu6apBNNjx-aVIneUPsAmPWbn3iFMFZBCg7dno_WdKzvN2UyiMrOwL1AXHbBcst2cywX_pe40MjQAJ" alt="LORD MUSIC Logo" class="w-9 h-9 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="fd5538bb0ead2ae2===../../uploads/glossy-red-audio-wave-emblem-2242b2.png">
+        <span class="font-display text-title-md tracking-wider text-on-surface">LORD MUSIC</span>
+      </a>
+      <a href="../home/Home.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Back to Home</a>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- User Panel Sidebar -->
+      <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-surface border-e border-outline p-gutter-md gap-gutter-xs min-h-screen">
+        <a href="#dashboard" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT bg-surface-container text-on-surface border-s-4 border-primary">
+          <span class="material-symbols-outlined text-title-lg text-primary">dashboard</span>
+          <span class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="#playlists" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">queue_music</span>
+          <span class="font-label text-label-lg">My Playlists</span>
+        </a>
+        <a href="#favorites" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">favorite</span>
+          <span class="font-label text-label-lg">Liked Songs</span>
+        </a>
+        <a href="../music-library/MusicLibrary.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">album</span>
+          <span class="font-label text-label-lg">Saved Albums</span>
+        </a>
+        <a href="../artist-profile/ArtistProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">person_check</span>
+          <span class="font-label text-label-lg">Followed Artists</span>
+        </a>
+        <a href="#history" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">history</span>
+          <span class="font-label text-label-lg">Listening History</span>
+        </a>
+        <a href="#downloads" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">download_done</span>
+          <span class="font-label text-label-lg">Downloads</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">settings</span>
+          <span class="font-label text-label-lg">Account Settings</span>
+        </a>
+        <a href="../login-register/LoginRegister.html" class="mt-auto flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-error hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg">logout</span>
+          <span class="font-label text-label-lg">Logout</span>
+        </a>
+      </aside>
+
+      <main class="flex-1 min-w-0 px-gutter-md lg:px-gutter-xl py-gutter-lg pb-32 flex flex-col gap-section">
+        <!-- User Dashboard Overview -->
+        <section id="dashboard" class="bg-surface-container border border-outline rounded-xl p-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-lg">
+          <div class="w-full min-w-0 flex flex-col sm:flex-row items-center gap-gutter-md text-center sm:text-left">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVwsmaivfBddnjHIaPkgGm5i3QV7oiR1zAthjWxOfkS78Y7RMCGJCUyffhkfTs1dffzjSkK8sw86OYH2WwmZu6qh5VPOhhsia9e6eZVKI63KrPib3LqNrhETMcDZTQZA0Pbl72dFvqisdLquPQPx8QfSNic4EP9F2vu3uC6ET8Sjaco85gR-RiHfa7M2eBpmmW5-cZ7XDMY-5JUlmJp4X0QwFNTWScaIX7xEWI1MM_ORzjx9jb" alt="Kian Mehr" class="w-24 h-24 rounded-full object-cover border-2 border-primary shrink-0" data-stitch-original-src="275a6894395022d1===../../images/user_avatar.jpg">
+            <div class="w-full min-w-0">
+              <span class="font-label text-label-sm text-on-primary-container uppercase block">Standard User Account • Demo</span>
+              <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface truncate">Kian Mehr</h1>
+              <p class="font-body text-body-md text-on-surface-variant truncate">@kian_music • kian.mehr@lordmusic.demo</p>
+            </div>
+          </div>
+          <div class="flex gap-gutter-md">
+            <div class="bg-surface-container-high rounded-md px-gutter-md py-3 text-center border border-outline">
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">12</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Playlists</p>
+            </div>
+            <div class="bg-surface-container-high rounded-md px-gutter-md py-3 text-center border border-outline">
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">48</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Liked Songs</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Playlists & Favorites -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <section id="playlists" class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">My Playlists</h2>
+            <a href="../playlist/Playlist.html" class="bg-surface-container hover:bg-surface-container-high border border-outline rounded-md p-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrANoI0URK3R7vcbeTYfm01XunRGbsp4cxPlUcn-Qg4B2CrKm4uQS8eFU5JckEPwsI93cWJiWscsLexGcKx8rrWkNjkmEGXhq9CimK_WOtbzbQXQ1lu1iPF48wEgFEOVOyDRmxFZ7psQT-xuxnZtf-oipuBBb_QjZXua4rPufnHmhVKj0xSzL6nzassDn8dTo4e8R4zmStvlmrSsmOBuUv6FzkqAME0bVzR07wfWl49cnvj3B7kaAxJGF4xn51FF" alt="Tehran Late Night" class="w-14 h-14 rounded-sm object-cover" data-stitch-original-src="75a67696184ae882===../../images/playlist_night_drive.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Tehran Late Night</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">24 Tracks • Public</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary">chevron_right</span>
+            </a>
+          </section>
+
+          <section id="favorites" class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Favorites</h2>
+            <div class="bg-surface-container border border-outline rounded-md p-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Midnight Tehran" class="w-14 h-14 rounded-sm object-cover" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Midnight Tehran</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Aria Darvish</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Listening History & Downloads -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <section id="history" class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Listening History</h2>
+            <div class="bg-surface-container border border-outline rounded-md divide-y divide-outline">
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface">Midnight Tehran — Aria Darvish</span>
+                <span class="font-body text-body-sm text-on-surface-variant">10 mins ago</span>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface">Shiraz Echoes — Ostad Bahrami</span>
+                <span class="font-body text-body-sm text-on-surface-variant">1 hour ago</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="downloads" class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Downloads</h2>
+            <div class="bg-surface-container border border-outline rounded-md divide-y divide-outline">
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface">Midnight Tehran (FLAC)</span>
+                <span class="font-label text-label-sm text-success">Authorized (Demo)</span>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface">Crimson Reflections (320kbps)</span>
+                <span class="font-label text-label-sm text-success">Authorized (Demo)</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Account Settings -->
+        <section id="settings" class="bg-surface-container border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Account Settings</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Display Name</span>
+              <input type="text" value="Kian Mehr" class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Preferred Language</span>
+              <select class="bg-surface border border-outline rounded-DEFAULT px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option value="en">English (LTR)</option>
+                <option value="fa">فارسی (RTL)</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" class="bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-2.5 rounded-full font-label text-label-lg">Save Changes</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Global Fixed Bottom Music Player -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-surface-container/95 backdrop-blur-md border-t border-outline px-gutter-md lg:px-gutter-lg py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0 w-1/3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Current Track" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Midnight Tehran</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">Aria Darvish</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Previous" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-lg">skip_previous</span></button>
+          <button type="button" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          <button type="button" aria-label="Next" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-lg">skip_next</span></button>
+        </div>
+        <div class="hidden md:flex items-center justify-end gap-gutter-sm w-1/3">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant">volume_up</span>
+          <div class="w-20 h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="w-3/4 h-full bg-on-surface rounded-full"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en" dir="ltr" id="app-root"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LORD MUSIC — Explore &amp; Search</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a155d6b928360854===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5092F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#BF0024',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#410006',
+        'on-primary-container': '#FFDAD8',
+        'surface': '#0B0B0B',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#191919',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#222222',
+        'on-surface-container-high': '#FFFFFF',
+        'on-surface-variant': '#A1A1A1',
+        'outline': '#313030',
+        'outline-variant': '#1C1B1B',
+        'success': '#22C55E',
+        'on-success': '#0B0B0B',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0B',
+        'error': '#FF5449',
+        'on-error': '#0B0B0B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'persian': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'persian-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'persian-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'persian-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-reveal': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-reveal': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 h-18 bg-surface/95 backdrop-blur-md border-b border-outline px-gutter-md lg:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBi9pF5GG1Jqiq0d-TxWp4b4Iqboqq33dxjN8QWW0rfDfIHwevhBKP7U2heZoxcpYsqsqfCzswG-4WCigijRZGEEAIuXVfSotcktcPHaEYJ3IIuJZcm2pW7LUK_efYm1pLbgCbM3cjP_42u_j_nFqcP2JHPXjD217U7op3aVkCfoMVu6apBNNjx-aVIneUPsAmPWbn3iFMFZBCg7dno_WdKzvN2UyiMrOwL1AXHbBcst2cywX_pe40MjQAJ" alt="LORD MUSIC Logo" class="w-9 h-9 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="fd5538bb0ead2ae2===../../uploads/glossy-red-audio-wave-emblem-2242b2.png">
+          <span class="font-display text-title-md tracking-wider text-on-surface">LORD MUSIC</span>
+        </a>
+        <nav aria-label="Primary Header" class="hidden md:flex items-center gap-gutter-md ms-gutter-lg">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Home</a>
+          <a href="ExploreSearch.html" class="font-label text-label-lg text-on-surface border-b-2 border-primary pb-1">Explore</a>
+          <a href="ExploreSearch.html#search" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Search</a>
+          <a href="../music-library/MusicLibrary.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Library</a>
+          <a href="../playlist/Playlist.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Playlists</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <div class="inline-flex items-center bg-surface-container border border-outline rounded-full p-1">
+          <button type="button" onclick="setLang(&#39;en&#39;)" id="btn-lang-en" class="px-3 py-1 rounded-full font-label text-label-sm bg-primary text-on-primary">EN</button>
+          <button type="button" onclick="setLang(&#39;fa&#39;)" id="btn-lang-fa" class="px-3 py-1 rounded-full font-persian text-label-sm text-on-surface-variant">فا</button>
+        </div>
+        <a href="../user-panel/UserPanel.html" class="flex items-center gap-gutter-sm bg-surface-container hover:bg-surface-container-high border border-outline rounded-full p-1 pe-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVwsmaivfBddnjHIaPkgGm5i3QV7oiR1zAthjWxOfkS78Y7RMCGJCUyffhkfTs1dffzjSkK8sw86OYH2WwmZu6qh5VPOhhsia9e6eZVKI63KrPib3LqNrhETMcDZTQZA0Pbl72dFvqisdLquPQPx8QfSNic4EP9F2vu3uC6ET8Sjaco85gR-RiHfa7M2eBpmmW5-cZ7XDMY-5JUlmJp4X0QwFNTWScaIX7xEWI1MM_ORzjx9jb" alt="User Profile" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="275a6894395022d1===../../images/user_avatar.jpg">
+          <span class="hidden sm:inline font-label text-label-md text-on-surface">Kian</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Sidebar -->
+      <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-surface border-e border-outline p-gutter-md gap-gutter-lg min-h-screen">
+        <nav aria-label="Sidebar Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../home/Home.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg">home</span>
+            <span class="font-label text-label-lg">Home</span>
+          </a>
+          <a href="ExploreSearch.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT bg-surface-container text-on-surface border-s-4 border-primary">
+            <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+            <span class="font-label text-label-lg">Explore &amp; Search</span>
+          </a>
+          <a href="../music-library/MusicLibrary.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg">library_music</span>
+            <span class="font-label text-label-lg">Your Library</span>
+          </a>
+          <a href="../playlist/Playlist.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg">queue_music</span>
+            <span class="font-label text-label-lg">Playlists</span>
+          </a>
+          <a href="../artist-profile/ArtistProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg">artist</span>
+            <span class="font-label text-label-lg">Artists</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 px-gutter-md lg:px-gutter-xl py-gutter-lg pb-32 flex flex-col gap-section">
+        <!-- Search Bar & Filters -->
+        <section id="search" class="flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Explore &amp; Search</h1>
+          <div class="relative max-w-2xl">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="search" id="search-input" oninput="filterResults(this.value)" placeholder="Search Persian or international songs, artists, albums..." class="w-full bg-surface-container border border-outline rounded-full pl-12 pr-gutter-lg py-3.5 text-body-lg text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <!-- Search Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface font-label text-label-md">Songs</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface font-label text-label-md">Artists</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface font-label text-label-md">Albums</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface font-label text-label-md">Playlists</button>
+          </div>
+
+          <!-- Trending Searches -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Trending Searches:</span>
+            <button type="button" onclick="setSearch(&#39;Aria Darvish&#39;)" class="px-3 py-1 rounded-full bg-surface-container-high text-body-sm text-on-surface hover:text-primary">Aria Darvish</button>
+            <button type="button" onclick="setSearch(&#39;Tehran&#39;)" class="px-3 py-1 rounded-full bg-surface-container-high text-body-sm text-on-surface hover:text-primary">Midnight Tehran</button>
+            <button type="button" onclick="setSearch(&#39;بارانه&#39;)" class="px-3 py-1 rounded-full bg-surface-container-high font-persian text-persian-sm text-on-surface hover:text-primary">بارانه شب</button>
+            <button type="button" onclick="setSearch(&#39;Traditional&#39;)" class="px-3 py-1 rounded-full bg-surface-container-high text-body-sm text-on-surface hover:text-primary">Persian Traditional</button>
+          </div>
+        </section>
+
+        <!-- Music Categories (All 10) -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Music Categories</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-gutter-md">
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Persian</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">موسیقی ایرانی</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">International</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">موسیقی خارجی</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Pop</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">پاپ</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Hip-Hop</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">رپ و هیپ‌هاپ</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Rock</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">راک</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Electronic</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">الکترونیک</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Classical</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">کلاسیک</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Traditional</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">سنتی</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Instrumental</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">بی‌کلام</span>
+            </a>
+            <a href="#results" class="bg-surface-container hover:bg-surface-container-high border border-outline hover:border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors">
+              <span class="font-title text-title-md text-on-surface">Soundtracks</span>
+              <span class="font-persian text-persian-sm text-on-surface-variant">موسیقی متن</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Popular Tracks -->
+        <section id="results" class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Popular Tracks</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" id="track-results">
+            <div data-search="Midnight Tehran Aria Darvish Electronic" class="search-item bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Midnight Tehran" class="w-14 h-14 rounded-sm object-cover shrink-0" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+                <div class="min-w-0">
+                  <a href="../album-track-details/AlbumTrackDetails.html" class="font-title text-title-md text-on-surface hover:text-primary block truncate">Midnight Tehran</a>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate">Aria Darvish • Electronic</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+
+            <div data-search="بارانه شب آریا درویش Persian Pop" class="search-item bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_ztn50C3J1AB-8bBl6DnDQs8Sco49SU80jYJ64F3K3p-hxir1jMmSvCrla6URJBfhW5x2KOzfUV5VE8PWBKOMwTgEY-HqjtJhnwfs_xnmuijuHsNGlzLxeeF_KXFliiw_JNEMKep35ra5sAm3leUWkew9FAe5WAUnkO4vdZir3mDfDBzNc5kGW1GuPV7V2OYuvpWKy851jAm_w6W26rP1WvBjnlIiTnofj7uVJCTGUoG645jJHlJOM7gZjDlu9Q" alt="بارانه شب" class="w-14 h-14 rounded-sm object-cover shrink-0" data-stitch-original-src="c198b93e0fbbd838===../../images/album_persian_strings.jpg">
+                <div class="min-w-0">
+                  <a href="../album-track-details/AlbumTrackDetails.html" class="font-persian text-persian-md text-on-surface hover:text-primary block truncate">بارانه شب</a>
+                  <p class="font-persian text-persian-sm text-on-surface-variant truncate">آریا درویش • پاپ</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popular Artists & Popular Albums -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Popular Artists</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <a href="../artist-profile/ArtistProfile.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI7O4sMgpjb-MJbUsJyaYHDG8XXgK97AkYVAI5ycEXNVt5C1zCWclzsHUOUTGyZExQwnSaexjicFKQunk3NyjywDm_ncFSJ-gUZ77vXkJgd2PlaaGA9XyStyQnXMvGai2MIRN4pMZ4UbH2rCCaX1yWMws-eve5omig-EYLgiVyly9gycpU_20TyLOZJ4wByuWymQ_0cfuUxYTR7L3_T71ZFuj_CcvDg75AFLLehrpBXUHJZapXg5dftwNi" alt="Aria Darvish" class="w-14 h-14 rounded-full object-cover" data-stitch-original-src="974c36ae37081961===../../images/artist_portrait_1.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Aria Darvish</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Electronic</p>
+                </div>
+              </a>
+              <a href="../artist-profile/ArtistProfile.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBMiFKFJb08w0S0N034xNTxYQfFw2H-Gv-5zpKHVjMQDXgrlvdQRW9BodQr-_wmR7hGqCFARMDGYr99kMdgNFQIVOyjxPg6Y-382N2pGQhZiRnC4nLWmK_5Bv0eRtM9XDE0N4SuoSXeytep1CKvhrTV9XEVwKt2ngelRSucKrFLWTi1TNnxyCJ9o5Yp0bJ_G-DymrABR03dEcb5Y-wkPdjvxlKAHu9m0HP5bQd3a8MUT1JFlF2WmEgsE3n9Q" alt="Nora Vance" class="w-14 h-14 rounded-full object-cover" data-stitch-original-src="7e057109c72e9337===../../images/artist_portrait_2.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Nora Vance</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Pop</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Popular Albums</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <a href="../album-track-details/AlbumTrackDetails.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8UogVNIWcQ8hoiiIBmI721UrAZgJI4_SVXRpJn_-nz5Wwv102baGhe6iyihkR3T6vvijIsZt3DfF04Ugn1D7XoTT3Mpl0MKNkffj8qThZhQlOW_Jj_cQN9C-NGdCBF1MV5NGXvjwJNP5xGkMLK9DYEqLxkeFkAzwKYC78fuRGHZfipRS7EkmONzy-rHPVBjx1lQtOcsVItqXT6f2seJ_NypBXUVMu5Dgdgy1D08erDT3tkpt4jpgpsgm-" alt="Obsidian Sessions" class="w-14 h-14 rounded-sm object-cover" data-stitch-original-src="2aea65d8d8694f6a===../../images/album_vinyl_gold.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Obsidian Sessions</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">2026 • Album</p>
+                </div>
+              </a>
+              <a href="../album-track-details/AlbumTrackDetails.html" class="bg-surface-container hover:bg-surface-container-high rounded-md p-gutter-md flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT2rCtKbwANkI1bauj9qu-IVzIe7snBIfb1CqlBKFwjjZfhaOiJaGn4O4QSIXNctDu7-N8ypvabp5D2n1m5KPsC4ExV_TV-Wq-sFXGk4vdYi_Rdd5mB9WTruxqbscN6TYkC3ZyKGyWt2ZCErh-TpUumafzodh5m9EmuCBmAaqVh_jAZpnkEf0c48v3xWwvPJOn4gnCtMdV9qRL1KWoh2asMU1x0AOkzP4yjRPNxA0dBQsZ36b6BznBfN2v" alt="Crimson Pulse" class="w-14 h-14 rounded-sm object-cover" data-stitch-original-src="299bef2ac5344a6f===../../images/album_synth_wave.jpg">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Crimson Pulse</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">2026 • LP</p>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Global Fixed Bottom Music Player -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-surface-container/95 backdrop-blur-md border-t border-outline px-gutter-md lg:px-gutter-lg py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0 w-1/3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnvuJgp00_jLYK6undLeB2kgcK8eCRHTQ9t2SK7wiFF2kzZk2i80JOF5C2LXgNz8002hdpoVf55W9M_9hpPDl7cRcWp4MBZjwf6RnW00g0-IvL0GvIjz0z3taDIMNovfF9ixL9PrjoLRall6hXsdlsfKdfRpVeUq7LPm7XcbOYjEQ-7u0ALNbaJ35eDFtr-iR5HJtkhQTm9kvKh-Mjg_1f-OFvbWWjU-vpgYp_hTEUd5MadYcBpA" alt="Current Track" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="78bab38dbe605e3b===../../images/album_tehran.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Midnight Tehran</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">Aria Darvish</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Previous" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-lg">skip_previous</span></button>
+          <button type="button" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          <button type="button" aria-label="Next" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-lg">skip_next</span></button>
+        </div>
+        <div class="hidden md:flex items-center justify-end gap-gutter-sm w-1/3">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant">volume_up</span>
+          <div class="w-20 h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="w-3/4 h-full bg-on-surface rounded-full"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const root = document.getElementById('app-root');
+      root.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+      root.setAttribute('lang', lang);
+      try { localStorage.setItem('lordmusic_lang', lang); } catch (e) {}
+    }
+    function setSearch(q) {
+      const input = document.getElementById('search-input');
+      input.value = q;
+      filterResults(q);
+    }
+    function filterResults(q) {
+      const query = q.toLowerCase().trim();
+      document.querySelectorAll('.search-item').forEach(el => {
+        const hay = el.getAttribute('data-search').toLowerCase();
+        el.hidden = query && !hay.includes(query);
+      });
+    }
+  </script>
+
+
+</body></html>
